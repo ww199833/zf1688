@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>商品列表</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #f6f6f6; font-size: 14px; color: #333; }
+    a { color: #007bff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: auto; background: #fff; padding-bottom: 40px; }
+    .nav { background: #222; padding: 12px 20px; }
+    .nav a { color: #fff; margin: 0 10px; text-decoration: none; }
+    .nav a:hover { color: #ddd; }
+    .title { padding: 12px 20px; background: #f9f9f9; font-weight: bold; border-bottom: 1px solid #eee; }
+    .cate { padding: 10px 20px; }
+    .cate a { padding: 6px 12px; background: #eee; margin-right: 6px; border-radius: 4px; text-decoration: none; color: #333; display: inline-block; }
+    .cate a:hover, .cate a.active { background: #333; color: #fff; }
+    .goods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; padding: 20px; }
+    .item { border: 1px solid #e0e0e0; border-radius: 6px; padding: 15px; text-align: center; transition: box-shadow 0.2s; }
+    .item:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+    .item .name { font-weight: bold; margin: 8px 0; }
+    .item .price { color: #e74c3c; font-size: 16px; font-weight: bold; }
+    .item .desc { font-size: 12px; color: #777; margin: 6px 0; }
+    .item .btn { display: inline-block; margin-top: 8px; padding: 5px 14px; background: #007bff; color: #fff; border-radius: 4px; font-size: 13px; }
+    .item .btn:hover { background: #0056b3; }
+    .footer { text-align: center; padding: 20px; color: #999; font-size: 12px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="nav">
+    <a href="/">首頁</a>
+    <a href="/goods">商品列表</a>
+    <a href="/intro">關於我們</a>
+    <a href="/buy">填寫訂單</a>
+    <a href="/admin/login">管理後台</a>
+  </div>
+
+  <div class="title">商品列表</div>
+  <div class="cate">
+    <a href="/goods" class="{% if not cid %}active{% endif %}">全部</a>
+    {% for c in cate %}
+    <a href="/goods?cid={{ c.id }}" class="{% if cid == c.id %}active{% endif %}">{{ c.name }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="goods">
+    {% for g in goods %}
+    <div class="item">
+      <div class="name">{{ g.name }}</div>
+      <div class="price">${{ g.price }}</div>
+      <div class="desc">{{ g.content[:40] if g.content else '' }}</div>
+      <a class="btn" href="/buy">購買</a>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="footer">&copy; 2026 簡約商品站</div>
+</div>
+</body>
+</html>

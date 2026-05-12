@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <script>
+      (function() {
+        var saved = null;
+        try { saved = localStorage.getItem('viewMode'); } catch(e) {}
+        var isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        var mode = (saved === 'mobile' || saved === 'desktop') ? saved : (isMobileUA ? 'mobile' : 'desktop');
+        document.documentElement.setAttribute('data-view-mode', mode);
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#7B2FFF" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- SEO -->
+    <meta name="description" content="SHOPLIX 梨子購物網 - 線上購物、生活用品、美妝保健，滿足您的多元需求。快速配送、優質客服。" />
+    <meta name="keywords" content="線上購物, 台灣購物, 生活用品, 美妝, 保健食品, 梨子購物" />
+    <meta name="author" content="SHOPLIX 梨子購物網" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://yourdomain.com/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yourdomain.com/" />
+    <meta property="og:title" content="SHOPLIX 梨子購物網" />
+    <meta property="og:description" content="SHOPLIX 梨子購物網 - 線上購物、生活用品、美妝保健，滿足您的多元需求。" />
+    <meta property="og:image" content="https://yourdomain.com/og-image.png" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="SHOPLIX 梨子購物網" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://yourdomain.com/" />
+    <meta name="twitter:title" content="SHOPLIX 梨子購物網" />
+    <meta name="twitter:description" content="SHOPLIX 梨子購物網 - 線上購物、生活用品、美妝保健，滿足您的多元需求。" />
+    <meta name="twitter:image" content="https://yourdomain.com/og-image.png" />
+    <title>SHOPLIX 梨子購物網</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&family=Noto+Sans+TC:wght@700;900&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

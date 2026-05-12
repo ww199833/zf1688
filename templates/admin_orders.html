@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>訂單管理</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #f6f6f6; font-size: 14px; color: #333; }
+    .wrap { max-width: 960px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .header h2 { margin: 0; }
+    .btn-secondary { background: #6c757d; color: #fff; text-decoration: none; padding: 7px 14px; border-radius: 4px; font-size: 13px; display: inline-block; }
+    .btn-secondary:hover { background: #5a6268; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; }
+    th { background: #f8f9fa; font-weight: bold; }
+    tr:hover { background: #fafafa; }
+    .order-card { border: 1px solid #eee; border-radius: 6px; padding: 15px; margin-bottom: 12px; }
+    .order-card .order-header { display: flex; justify-content: space-between; font-weight: bold; border-bottom: 1px solid #eee; padding-bottom: 8px; margin-bottom: 8px; }
+    .order-card .order-body { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 13px; color: #555; }
+    .order-card .remark { grid-column: 1 / -1; font-style: italic; color: #888; margin-top: 5px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h2>訂單管理</h2>
+    <a href="/admin" class="btn-secondary">返回</a>
+  </div>
+
+  {% for o in orders %}
+  <div class="order-card">
+    <div class="order-header">
+      <span>訂單 #{{ o.id }}</span>
+      <span>數量: {{ o.num }}</span>
+    </div>
+    <div class="order-body">
+      <div><strong>姓名：</strong>{{ o.name }}</div>
+      <div><strong>電話：</strong>{{ o.phone }}</div>
+      <div><strong>商品：</strong>{{ o.goods }}</div>
+      <div><strong>地址：</strong>{{ o.address }}</div>
+      {% if o.remark %}
+      <div class="remark"><strong>備註：</strong>{{ o.remark }}</div>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+
+  {% if not orders %}
+  <p style="text-align:center; color:#999; padding:40px;">目前沒有訂單</p>
+  {% endif %}
+</div>
+</body>
+</html>

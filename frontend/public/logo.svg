@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 36" fill="none">
+  <!-- 品牌圖示：兩個方形疊加，代表精選與精緻 -->
+  <rect x="2" y="8" width="20" height="20" rx="4" fill="#00d4aa" opacity="0.9"/>
+  <rect x="8" y="2" width="20" height="20" rx="4" fill="#00d4aa" opacity="0.5"/>
+  <!-- 品牌名稱 -->
+  <text x="38" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#ffffff" letter-spacing="-0.5">SHOPLIX 梨子網購</text>
+</svg>
